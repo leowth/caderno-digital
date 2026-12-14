@@ -1,260 +1,314 @@
-document.addEventListener("DOMContentLoaded", () => {
-  const plotConfig = { responsive: true, displayModeBar: false };
+// 2. Interatividade dos cartões de pergunta rápida
+document.querySelectorAll('.quiz-options').forEach(group => {
+  const correctAnswer = group.getAttribute('data-answer');
+  const feedback = group.nextElementSibling;
+  const buttons = group.querySelectorAll('.quiz-btn');
 
-  const layoutBase = {
-    margin: { t: 24, r: 20, b: 44, l: 50 },
-    paper_bgcolor: "#ffffff",
-    plot_bgcolor: "#ffffff",
-    font: { family: "Inter, system-ui, sans-serif", size: 12, color: "#475569" },
-    xaxis: { gridcolor: "#f1f5f9", zerolinecolor: "#cbd5e1" },
-    yaxis: { gridcolor: "#f1f5f9", zerolinecolor: "#cbd5e1" }
-  };
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      buttons.forEach(b => b.classList.remove('correct', 'wrong'));
 
-  // =========================================================================
-  // CAPÍTULO 1: Iteração Discreta (Quiz + Série Temporal)
-  // =========================================================================
-  const plotCap1 = document.getElementById("plot-cap1");
-  const quizButtons = document.querySelectorAll(".quiz-btn");
-  const quizFeedback = document.getElementById("quiz-feedback");
+      const chosen = btn.getAttribute('data-val');
+      if (chosen === correctAnswer) {
+        btn.classList.add('correct');
+        feedback.textContent = '✓ Isso mesmo! Dia 1: 6 → Dia 2: 12 → Dia 3: 24.';
+        feedback.style.color = '#065f46';
+      } else {
+        btn.classList.add('wrong');
+        feedback.textContent = 'Quase! Lembre-se de dobrar o resultado a cada passo: 3 → 6 → 12 → ...';
+        feedback.style.color = '#9f1239';
+      }
+    });
+  });
+});
 
-  if (quizButtons.length > 0 && quizFeedback) {
-    quizButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        quizButtons.forEach((b) => b.classList.remove("correct", "wrong"));
-        const isCorrect = btn.dataset.correct === "true";
+// 3. VISUALIZAÇÃO 01 — Crescimento Ilimitado vs. Crescimento Limitado (Logístico)
+(function initGraficoIterativo() {
+  const container = document.getElementById('grafico-iterativo');
+  const sliderR = document.getElementById('slider-r1');
+  const sliderN = document.getElementById('slider-n1');
+  const labelR = document.getElementById('valor-r1');
+  const labelN = document.getElementById('valor-n1');
 
-        if (isCorrect) {
-          btn.classList.add("correct");
-          quizFeedback.textContent =
-            "Correto! Como o fator 0,8 é menor que 1, a cada etapa a quantidade é reduzida em 20%, aproximando-se de zero.";
-          quizFeedback.style.color = "#065f46";
-        } else {
-          btn.classList.add("wrong");
-          quizFeedback.textContent =
-            "Ainda não. Multiplique 64 novamente por 0,8 para encontrar x₃.";
-          quizFeedback.style.color = "#9f1239";
-        }
-      });
+  if (!container || !sliderR || !sliderN || typeof Plotly === 'undefined') return;
+
+  function desenhar() {
+    const r = parseFloat(sliderR.value);
+    const nMax = parseInt(sliderN.value, 10);
+    labelR.textContent = r.toFixed(2);
+    labelN.textContent = nMax;
+
+    const passos = [];
+    const expVals = [];
+    const logVals = [];
+
+    let xExp = 0.05;
+    let xLog = 0.05;
+
+    for (let n = 0; n <= nMax; n++) {
+      passos.push(n);
+      expVals.push(xExp);
+      logVals.push(xLog);
+      xExp = r * xExp;
+      xLog = r * xLog * (1 - xLog);
+    }
+
+    const traceExp = {
+      x: passos,
+      y: expVals,
+      mode: 'lines+markers',
+      name: 'Sem limite (r·xₙ)',
+      line: { color: '#94a3b8', width: 2, dash: 'dash' },
+      marker: { size: 5 }
+    };
+
+    const traceLog = {
+      x: passos,
+      y: logVals,
+      mode: 'lines+markers',
+      name: 'Com limite logístico',
+      line: { color: '#2563eb', width: 3 },
+      marker: { size: 6 }
+    };
+
+    const layout = {
+      margin: { t: 25, r: 20, b: 45, l: 50 },
+      xaxis: { title: 'Tempo / Passo (n)', dtick: Math.max(1, Math.floor(nMax / 5)) },
+      yaxis: { title: 'População relativa (xₙ)', range: [0, 1.2] },
+      legend: { orientation: 'h', y: 1.15, x: 0 },
+      paper_bgcolor: '#ffffff',
+      plot_bgcolor: '#ffffff'
+    };
+
+    Plotly.react(container, [traceExp, traceLog], layout, { responsive: true, displayModeBar: false });
+  }
+
+  sliderR.addEventListener('input', desenhar);
+  sliderN.addEventListener('input', desenhar);
+  desenhar();
+})();
+
+// 4. VISUALIZAÇÃO 02 — A Parábola Logística f(x) = r * x * (1 - x)
+(function initParabolaExemplo() {
+  const container = document.getElementById('grafico-parabola');
+  const slider = document.getElementById('slider-r2');
+  const labelR = document.getElementById('valor-r2');
+
+  if (!container || !slider || typeof Plotly === 'undefined') return;
+
+  function desenhar() {
+    const r = parseFloat(slider.value);
+    labelR.textContent = r.toFixed(2);
+
+    const xs = [];
+    const ys = [];
+    const passos = 120;
+
+    for (let i = 0; i <= passos; i++) {
+      const x = i / passos;
+      xs.push(x);
+      ys.push(r * x * (1 - x));
+    }
+
+    const traceParabola = {
+      x: xs,
+      y: ys,
+      mode: 'lines',
+      name: 'f(x) = r·x·(1 - x)',
+      line: { color: '#7c3aed', width: 3 },
+      hovertemplate: 'x = %{x:.2f}<br>f(x) = %{y:.3f}<extra></extra>'
+    };
+
+    const traceIdentidade = {
+      x: [0, 1],
+      y: [0, 1],
+      mode: 'lines',
+      name: 'y = x',
+      line: { color: '#cbd5e1', width: 2, dash: 'dot' },
+      hoverinfo: 'skip'
+    };
+
+    const layout = {
+      margin: { t: 25, r: 20, b: 45, l: 50 },
+      xaxis: { title: 'x', range: [0, 1] },
+      yaxis: { title: 'f(x)', range: [0, 1.05] },
+      legend: { orientation: 'h', y: 1.15, x: 0 },
+      paper_bgcolor: '#ffffff',
+      plot_bgcolor: '#ffffff'
+    };
+
+    Plotly.react(container, [traceIdentidade, traceParabola], layout, { responsive: true, displayModeBar: false });
+  }
+
+  slider.addEventListener('input', desenhar);
+  desenhar();
+})();
+
+// 5. VISUALIZAÇÃO 03 — Simulador Interativo Cobweb
+(function initCobweb() {
+  const container = document.getElementById('grafico-cobweb');
+  const sliderR = document.getElementById('slider-r3');
+  const sliderX1 = document.getElementById('slider-x1');
+  const sliderN = document.getElementById('slider-n3');
+  const labelR = document.getElementById('valor-r3');
+  const labelX1 = document.getElementById('valor-x1');
+  const labelN = document.getElementById('valor-n3');
+
+  if (!container || !sliderR || !sliderX1 || !sliderN || typeof Plotly === 'undefined') return;
+
+  function desenhar() {
+    const r = parseFloat(sliderR.value);
+    const x1 = parseFloat(sliderX1.value);
+    const nPassos = parseInt(sliderN.value, 10);
+
+    labelR.textContent = r.toFixed(2);
+    labelX1.textContent = x1.toFixed(2);
+    labelN.textContent = nPassos;
+
+    const curveX = [];
+    const curveY = [];
+    for (let i = 0; i <= 150; i++) {
+      const x = i / 150;
+      curveX.push(x);
+      curveY.push(r * x * (1 - x));
+    }
+
+    const webX = [x1];
+    const webY = [0];
+    let atual = x1;
+
+    for (let k = 0; k < nPassos; k++) {
+      const proximo = r * atual * (1 - atual);
+      webX.push(atual);
+      webY.push(proximo);
+      webX.push(proximo);
+      webY.push(proximo);
+      atual = proximo;
+    }
+
+    const traceDiagonal = {
+      x: [0, 1],
+      y: [0, 1],
+      mode: 'lines',
+      name: 'y = x',
+      line: { color: '#94a3b8', width: 2, dash: 'dash' },
+      hoverinfo: 'skip'
+    };
+
+    const traceParabola = {
+      x: curveX,
+      y: curveY,
+      mode: 'lines',
+      name: 'f(x)',
+      line: { color: '#2563eb', width: 3 },
+      hoverinfo: 'skip'
+    };
+
+    const traceTeia = {
+      x: webX,
+      y: webY,
+      mode: 'lines',
+      name: 'Teia (Cobweb)',
+      line: { color: '#059669', width: 1.8 },
+      hovertemplate: 'x = %{x:.3f}<br>y = %{y:.3f}<extra></extra>'
+    };
+
+    const traceInicio = {
+      x: [x1, atual],
+      y: [0, atual],
+      mode: 'markers',
+      name: 'Início / Atual',
+      marker: {
+        size: [9, 9],
+        color: ['#e11d48', '#059669']
+      },
+      hovertemplate: '(%{x:.3f}, %{y:.3f})<extra></extra>'
+    };
+
+    const layout = {
+      margin: { t: 25, r: 20, b: 45, l: 50 },
+      xaxis: { title: 'xₙ', range: [0, 1] },
+      yaxis: { title: 'xₙ₊₁', range: [0, 1] },
+      legend: { orientation: 'h', y: 1.13, x: 0 },
+      paper_bgcolor: '#ffffff',
+      plot_bgcolor: '#ffffff'
+    };
+
+    Plotly.react(container, [traceDiagonal, traceParabola, traceTeia, traceInicio], layout, {
+      responsive: true,
+      displayModeBar: false
     });
   }
 
-  if (plotCap1 && typeof Plotly !== "undefined") {
-    const nVals = Array.from({ length: 16 }, (_, i) => i);
-    const xVals = nVals.map((n) => 100 * Math.pow(0.8, n));
+  sliderR.addEventListener('input', desenhar);
+  sliderX1.addEventListener('input', desenhar);
+  sliderN.addEventListener('input', desenhar);
+  desenhar();
+})();
 
-    Plotly.newPlot(
-      plotCap1,
-      [
-        {
-          x: nVals,
-          y: xVals,
-          type: "scatter",
-          mode: "lines+markers",
-          name: "xₙ = 100 · (0,8)ⁿ",
-          line: { color: "#2563eb", width: 2.5 },
-          marker: { size: 7, color: "#2563eb" }
-        }
-      ],
-      {
-        ...layoutBase,
-        xaxis: { ...layoutBase.xaxis, title: "Etapa (n)", dtick: 2 },
-        yaxis: { ...layoutBase.yaxis, title: "Valor (xₙ)", range: [0, 108] }
-      },
-      plotConfig
-    );
-  }
+// 6. VISUALIZAÇÃO 04 — Sensibilidade às Condições Iniciais (Efeito Borboleta)
+(function initCaosComparacao() {
+  const container = document.getElementById('grafico-caos');
+  const sliderR = document.getElementById('slider-r4');
+  const sliderDiff = document.getElementById('slider-diff');
+  const labelR = document.getElementById('valor-r4');
+  const labelDiff = document.getElementById('valor-diff');
 
-  // =========================================================================
-  // CAPÍTULO 2: O Mapa Logístico (Parábola + Reta Identidade)
-  // =========================================================================
-  const plotCap2 = document.getElementById("plot-cap2");
-  const sliderR2 = document.getElementById("slider-r2");
-  const valR2 = document.getElementById("val-r2");
+  if (!container || !sliderR || !sliderDiff || typeof Plotly === 'undefined') return;
 
-  if (plotCap2 && sliderR2 && typeof Plotly !== "undefined") {
-    const xs = Array.from({ length: 201 }, (_, i) => i / 200);
+  function desenhar() {
+    const r = parseFloat(sliderR.value);
+    const diff = parseFloat(sliderDiff.value);
+    labelR.textContent = r.toFixed(2);
+    labelDiff.textContent = diff.toFixed(3);
 
-    const drawCap2 = (r) => {
-      if (valR2) valR2.textContent = r.toFixed(2);
-      const ys = xs.map((x) => r * x * (1 - x));
+    const nMax = 30;
+    const passos = [];
+    const orbitaA = [];
+    const orbitaB = [];
 
-      Plotly.react(
-        plotCap2,
-        [
-          {
-            x: [0, 1],
-            y: [0, 1],
-            type: "scatter",
-            mode: "lines",
-            name: "y = x",
-            line: { color: "#cbd5e1", width: 2, dash: "dot" }
-          },
-          {
-            x: xs,
-            y: ys,
-            type: "scatter",
-            mode: "lines",
-            name: "f(x) = r·x·(1 - x)",
-            line: { color: "#7c3aed", width: 3 }
-          }
-        ],
-        {
-          ...layoutBase,
-          showlegend: true,
-          legend: { orientation: "h", y: 1.12, x: 0 },
-          xaxis: { ...layoutBase.xaxis, title: "x", range: [0, 1] },
-          yaxis: { ...layoutBase.yaxis, title: "f(x)", range: [0, 1.05] }
-        },
-        plotConfig
-      );
+    let xA = 0.2;
+    let xB = Math.min(0.99, 0.2 + diff);
+
+    for (let n = 0; n <= nMax; n++) {
+      passos.push(n);
+      orbitaA.push(xA);
+      orbitaB.push(xB);
+      xA = r * xA * (1 - xA);
+      xB = r * xB * (1 - xB);
+    }
+
+    const traceA = {
+      x: passos,
+      y: orbitaA,
+      mode: 'lines+markers',
+      name: 'x₁ = 0.200',
+      line: { color: '#2563eb', width: 2.2 },
+      marker: { size: 5 }
     };
 
-    drawCap2(parseFloat(sliderR2.value));
-    sliderR2.addEventListener("input", (e) => drawCap2(parseFloat(e.target.value)));
-  }
-
-  // =========================================================================
-  // CAPÍTULO 3: Gráfico de Teia (Cobweb Plot)
-  // =========================================================================
-  const plotCap3 = document.getElementById("plot-cap3");
-  const sliderR3 = document.getElementById("slider-r3");
-  const sliderX0 = document.getElementById("slider-x0");
-  const valR3 = document.getElementById("val-r3");
-  const valX0 = document.getElementById("val-x0");
-
-  if (plotCap3 && sliderR3 && sliderX0 && typeof Plotly !== "undefined") {
-    const xs = Array.from({ length: 201 }, (_, i) => i / 200);
-
-    const drawCobweb = () => {
-      const r = parseFloat(sliderR3.value);
-      const x0 = parseFloat(sliderX0.value);
-      if (valR3) valR3.textContent = r.toFixed(2);
-      if (valX0) valX0.textContent = x0.toFixed(2);
-
-      const ys = xs.map((x) => r * x * (1 - x));
-      const cobX = [x0];
-      const cobY = [0];
-      let curr = x0;
-
-      for (let i = 0; i < 40; i++) {
-        const next = r * curr * (1 - curr);
-        cobX.push(curr, next);
-        cobY.push(next, next);
-        curr = next;
-      }
-
-      Plotly.react(
-        plotCap3,
-        [
-          {
-            x: [0, 1],
-            y: [0, 1],
-            type: "scatter",
-            mode: "lines",
-            name: "y = x",
-            line: { color: "#94a3b8", width: 1.8, dash: "dash" }
-          },
-          {
-            x: xs,
-            y: ys,
-            type: "scatter",
-            mode: "lines",
-            name: "f(x)",
-            line: { color: "#1e293b", width: 2.5 }
-          },
-          {
-            x: cobX,
-            y: cobY,
-            type: "scatter",
-            mode: "lines",
-            name: "Trajetória (Teia)",
-            line: { color: "#2563eb", width: 1.6 }
-          },
-          {
-            x: [x0],
-            y: [0],
-            type: "scatter",
-            mode: "markers",
-            name: "Início (x₀)",
-            marker: { color: "#059669", size: 9 }
-          }
-        ],
-        {
-          ...layoutBase,
-          showlegend: true,
-          legend: { orientation: "h", y: 1.12, x: 0 },
-          xaxis: { ...layoutBase.xaxis, title: "xₙ", range: [0, 1] },
-          yaxis: { ...layoutBase.yaxis, title: "xₙ₊₁", range: [0, 1.05] }
-        },
-        plotConfig
-      );
+    const traceB = {
+      x: passos,
+      y: orbitaB,
+      mode: 'lines+markers',
+      name: 'x₁ + Δx',
+      line: { color: '#e11d48', width: 2.2, dash: 'dot' },
+      marker: { size: 5 }
     };
 
-    drawCobweb();
-    sliderR3.addEventListener("input", drawCobweb);
-    sliderX0.addEventListener("input", drawCobweb);
-  }
-
-  // =========================================================================
-  // CAPÍTULO 4: Ciclos e Caos (Sensibilidade às Condições Iniciais)
-  // =========================================================================
-  const plotCap4 = document.getElementById("plot-cap4");
-  const sliderR4 = document.getElementById("slider-r4");
-  const valR4 = document.getElementById("val-r4");
-
-  if (plotCap4 && sliderR4 && typeof Plotly !== "undefined") {
-    const steps = 45;
-    const nVals = Array.from({ length: steps + 1 }, (_, i) => i);
-
-    const simulate = (r, initX) => {
-      const arr = [initX];
-      let curr = initX;
-      for (let i = 0; i < steps; i++) {
-        curr = r * curr * (1 - curr);
-        arr.push(curr);
-      }
-      return arr;
+    const layout = {
+      margin: { t: 25, r: 20, b: 45, l: 50 },
+      xaxis: { title: 'Iteração (n)', range: [0, nMax] },
+      yaxis: { title: 'Valor de xₙ', range: [0, 1] },
+      legend: { orientation: 'h', y: 1.15, x: 0 },
+      paper_bgcolor: '#ffffff',
+      plot_bgcolor: '#ffffff'
     };
 
-    const drawChaos = (r) => {
-      if (valR4) valR4.textContent = r.toFixed(2);
-      const trajA = simulate(r, 0.2);
-      const trajB = simulate(r, 0.2001);
-
-      Plotly.react(
-        plotCap4,
-        [
-          {
-            x: nVals,
-            y: trajA,
-            type: "scatter",
-            mode: "lines+markers",
-            name: "x₀ = 0,2000",
-            line: { color: "#2563eb", width: 2 },
-            marker: { size: 5 }
-          },
-          {
-            x: nVals,
-            y: trajB,
-            type: "scatter",
-            mode: "lines+markers",
-            name: "x₀ = 0,2001",
-            line: { color: "#e11d48", width: 2, dash: "dot" },
-            marker: { size: 5 }
-          }
-        ],
-        {
-          ...layoutBase,
-          showlegend: true,
-          legend: { orientation: "h", y: 1.12, x: 0 },
-          xaxis: { ...layoutBase.xaxis, title: "Iteração (n)" },
-          yaxis: { ...layoutBase.yaxis, title: "População (xₙ)", range: [0, 1.05] }
-        },
-        plotConfig
-      );
-    };
-
-    drawChaos(parseFloat(sliderR4.value));
-    sliderR4.addEventListener("input", (e) => drawChaos(parseFloat(e.target.value)));
+    Plotly.react(container, [traceA, traceB], layout, { responsive: true, displayModeBar: false });
   }
-});
+
+  sliderR.addEventListener('input', desenhar);
+  sliderDiff.addEventListener('input', desenhar);
+  desenhar();
+})();
