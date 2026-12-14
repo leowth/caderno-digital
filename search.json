@@ -1,0 +1,52 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Sistemas Dinâmicos Discretos",
+    "section": "",
+    "text": "CADERNO DIGITAL INTERATIVO\nComo regras simples criam comportamentos imprevisíveis?\nUma investigação visual sobre equações de diferenças, pontos de equilíbrio e gráficos de teia (cobweb plots).\nComeçar a exploração →",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>index.html</span>"
+    ]
+  },
+  {
+    "objectID": "cap1.html",
+    "href": "cap1.html",
+    "title": "2  O passo a passo de uma mudança",
+    "section": "",
+    "text": "CAPÍTULO 01\nImagine que você queira acompanhar como uma quantidade muda ao longo do tempo — pode ser a proporção de estudantes sabendo de um boato na escola ou o tamanho relativo de uma população a cada mês.\nEm vez de uma fórmula que dá a resposta final direto, usamos uma relação de recorrência: o valor de amanhã (\\(x_{n+1}\\)) depende diretamente do valor de hoje (\\(x_n\\)).\n\n\n🎯 Desafio de Previsão\n\nSe uma população dobra a cada dia (\\(x_{n+1} = 2x_n\\)) e começamos com \\(x_0 = 3\\), qual será o valor no 3º dia (\\(x_3\\))?\n\n6\n12\n24\n18\n\n\n\n\n\n\n\nVISUALIZAÇÃO 01 — CRESCIMENTO ITERATIVO\nInterativo\n\n\n\n\nTaxa de crescimento (r): 1.50\n\n\n\nNúmero de passos (n): 10",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>O passo a passo de uma mudança</span>"
+    ]
+  },
+  {
+    "objectID": "cap2.html",
+    "href": "cap2.html",
+    "title": "3  O Mapa Logístico",
+    "section": "",
+    "text": "CAPÍTULO 02\nNa natureza (e nas redes sociais), nada cresce para sempre sem encontrar limites. Quando falta espaço ou alimento, o crescimento freia.\nPara modelar isso, usamos a equação logística:\n\\[x_{n+1} = r \\cdot x_n \\cdot (1 - x_n)\\]\nAqui, \\(x_n\\) representa uma porcentagem da capacidade máxima (um número entre \\(0\\) e \\(1\\)), e \\(r\\) é a intensidade do crescimento.\n\n\n\n\n\n\nTipPara observar\n\n\n\nQuando \\(x_n\\) chega muito perto de \\(1\\), o termo \\((1 - x_n)\\) fica próximo de zero — puxando a população para baixo na etapa seguinte. Note também onde a parábola cruza a reta \\(y = x\\).\n\n\n\n\n\n\nVISUALIZAÇÃO 02 — A PARÁBOLA LOGÍSTICA\nInterativo\n\n\n\n\nParâmetro de crescimento (r): 2.80",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>O Mapa Logístico</span>"
+    ]
+  },
+  {
+    "objectID": "cap3.html",
+    "href": "cap3.html",
+    "title": "4  A Teia (Cobweb Plot)",
+    "section": "",
+    "text": "CAPÍTULO 03\nComo visualizar dezenas de passos sem fazer contas intermináveis? Usamos um truque geométrico: desenhamos a parábola \\(f(x)\\) junto com a reta diagonal \\(y = x\\).\n\nPasso 1 (Vertical): Partimos de \\(x_n\\) e vamos verticalmente até tocar a curva para achar \\(x_{n+1}\\).\nPasso 2 (Horizontal): Vamos horizontalmente até a diagonal \\(y = x\\) para transferir esse resultado de volta ao eixo horizontal.\nPasso 3 (Repetir): O zigue-zague formado revela o destino do sistema!\n\n\n\n🔍 Missão de Investigação\n\nExperimente deixar \\(r = 2{,}80\\) e aumente os passos (\\(n\\)). Observe como a teia espirala para um único ponto onde a parábola cruza a reta \\(y = x\\). Depois, teste \\(r = 3{,}20\\)!\n\n\n\n\n\nVISUALIZAÇÃO 03 — SIMULADOR COBWEB\nInterativo\n\n\n\n\nParâmetro (r): 2.80\n\n\n\n\nCondição inicial (x1): 0.20\n\n\n\nPassos (n): 18",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>A Teia (Cobweb Plot)</span>"
+    ]
+  },
+  {
+    "objectID": "cap4.html",
+    "href": "cap4.html",
+    "title": "5  Ciclos e Caos",
+    "section": "",
+    "text": "CAPÍTULO 04\nAo empurrar o parâmetro \\(r\\) para valores acima de \\(3\\), o ponto de equilíbrio perde a estabilidade. A teia passa a saltar eternamente entre dois valores, depois quatro, oito… até entrar no regime caótico.\nNo caos determinístico, a regra continua exata, mas qualquer diferença minúscula no ponto de partida muda completamente o futuro do sistema.\n\n\n\n\n\n\nNoteTeste o Efeito Borboleta\n\n\n\nCom \\(r = 3{,}90\\), as duas órbitas começam praticamente coladas (\\(x_1 = 0{,}200\\) e \\(x_1' = 0{,}201\\)). Veja em qual passo elas perdem a sincronia!\n\n\n\n\n\n\nVISUALIZAÇÃO 04 — SENSIBILIDADE INICIAL\nInterativo\n\n\n\n\nParâmetro (r): 3.90\n\n\n\nDiferença inicial (Δx): 0.001",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Ciclos e Caos</span>"
+    ]
+  }
+]
