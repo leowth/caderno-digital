@@ -1,0 +1,53 @@
+# O passo a passo de uma mudança
+
+:::: {.chapter}
+
+::: {.chapter-text}
+[CAPÍTULO 01]{.chapter-tag}
+
+Imagine que você queira acompanhar como uma quantidade muda ao longo do tempo — pode ser a proporção de estudantes sabendo de um boato na escola ou o tamanho relativo de uma população a cada mês.
+
+Em vez de uma fórmula que dá a resposta final direto, usamos uma **relação de recorrência**: o valor de amanhã ($x_{n+1}$) depende diretamente do valor de hoje ($x_n$).
+
+::: {.mathigon-card}
+::: {.card-header}
+[🎯]{.icon} **Desafio de Previsão**
+:::
+
+Se uma população dobra a cada dia ($x_{n+1} = 2x_n$) e começamos com $x_0 = 3$, qual será o valor no 3º dia ($x_3$)?
+
+```{=html}
+<div class="quiz-options" data-answer="24">
+<button class="quiz-btn" data-val="6">6</button>
+<button class="quiz-btn" data-val="12">12</button>
+<button class="quiz-btn" data-val="24">24</button>
+<button class="quiz-btn" data-val="18">18</button>
+</div>
+<p class="quiz-feedback" aria-live="polite"></p>
+```
+:::
+:::
+
+::: {.chapter-visual}
+```{=html}
+<div class="sim-box">
+<div class="sim-header">
+<span>VISUALIZAÇÃO 01 — CRESCIMENTO ITERATIVO</span>
+<span class="status-pill pill-ready">Interativo</span>
+</div>
+<div id="grafico-iterativo" class="plot-area"></div>
+<div class="sim-controls-preview">
+<div class="control-row">
+<label for="slider-r1">Taxa de crescimento (<i>r</i>): <strong id="valor-r1">1.50</strong></label>
+<input id="slider-r1" type="range" min="0.5" max="2.5" step="0.05" value="1.5" />
+</div>
+<div class="control-row">
+<label for="slider-n1">Número de passos (<i>n</i>): <strong id="valor-n1">10</strong></label>
+<input id="slider-n1" type="range" min="3" max="20" step="1" value="10" />
+</div>
+</div>
+</div>
+```
+:::
+
+::::

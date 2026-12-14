@@ -1,0 +1,39 @@
+# Ciclos e Caos
+
+:::: {.chapter}
+
+::: {.chapter-text}
+[CAPÍTULO 04]{.chapter-tag style="color: #e11d48; background: #ffe4e6;"}
+
+Ao empurrar o parâmetro $r$ para valores acima de $3$, o ponto de equilíbrio perde a estabilidade. A teia passa a saltar eternamente entre dois valores, depois quatro, oito... até entrar no regime caótico.
+
+No caos determinístico, a regra continua exata, mas qualquer diferença minúscula no ponto de partida muda completamente o futuro do sistema.
+
+::: {.callout-note title="Teste o Efeito Borboleta"}
+Com $r = 3{,}90$, as duas órbitas começam praticamente coladas ($x_1 = 0{,}200$ e $x_1' = 0{,}201$). Veja em qual passo elas perdem a sincronia!
+:::
+:::
+
+::: {.chapter-visual}
+```{=html}
+<div class="sim-box">
+<div class="sim-header">
+<span>VISUALIZAÇÃO 04 — SENSIBILIDADE INICIAL</span>
+<span class="status-pill pill-ready">Interativo</span>
+</div>
+<div id="grafico-caos" class="plot-area"></div>
+<div class="sim-controls-preview">
+<div class="control-row">
+<label for="slider-r4">Parâmetro (<i>r</i>): <strong id="valor-r4">3.90</strong></label>
+<input id="slider-r4" type="range" min="2.5" max="4" step="0.02" value="3.9" />
+</div>
+<div class="control-row">
+<label for="slider-diff">Diferença inicial (&Delta;<i>x</i>): <strong id="valor-diff">0.001</strong></label>
+<input id="slider-diff" type="range" min="0.001" max="0.05" step="0.001" value="0.001" />
+</div>
+</div>
+</div>
+```
+:::
+
+::::

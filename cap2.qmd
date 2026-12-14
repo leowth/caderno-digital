@@ -1,0 +1,39 @@
+# O Mapa Logístico
+
+:::: {.chapter}
+
+::: {.chapter-text}
+[CAPÍTULO 02]{.chapter-tag style="color: #7c3aed; background: #ede9fe;"}
+
+Na natureza (e nas redes sociais), nada cresce para sempre sem encontrar limites. Quando falta espaço ou alimento, o crescimento freia.
+
+Para modelar isso, usamos a equação logística:
+
+$$x_{n+1} = r \cdot x_n \cdot (1 - x_n)$$
+
+Aqui, $x_n$ representa uma porcentagem da capacidade máxima (um número entre $0$ e $1$), e $r$ é a intensidade do crescimento.
+
+::: {.callout-tip title="Para observar"}
+Quando $x_n$ chega muito perto de $1$, o termo $(1 - x_n)$ fica próximo de zero — puxando a população para baixo na etapa seguinte. Note também onde a parábola cruza a reta $y = x$.
+:::
+:::
+
+::: {.chapter-visual}
+```{=html}
+<div class="sim-box">
+<div class="sim-header">
+<span>VISUALIZAÇÃO 02 — A PARÁBOLA LOGÍSTICA</span>
+<span class="status-pill pill-ready">Interativo</span>
+</div>
+<div id="grafico-parabola" class="plot-area"></div>
+<div class="sim-controls-preview">
+<div class="control-row">
+<label for="slider-r2">Parâmetro de crescimento (<i>r</i>): <strong id="valor-r2">2.80</strong></label>
+<input id="slider-r2" type="range" min="0" max="4" step="0.05" value="2.8" />
+</div>
+</div>
+</div>
+```
+:::
+
+::::

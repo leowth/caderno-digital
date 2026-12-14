@@ -1,0 +1,20 @@
+---
+pagetitle: "Caderno Digital — Dinâmica Discreta e Gráficos de Teia"
+---
+
+```{=html}
+<style>
+#title-block-header {
+  display: none !important;
+}
+</style>
+
+<div class="hero">
+<div class="hero-content">
+<p class="hero-kicker">CADERNO DIGITAL INTERATIVO</p>
+<h1>Como regras simples criam comportamentos imprevisíveis?</h1>
+<p class="hero-subtitle">Uma investigação visual sobre equações de diferenças, pontos de equilíbrio e gráficos de teia (<em>cobweb plots</em>).</p>
+<a href="cap1.html" class="btn-primary">Começar a exploração →</a>
+</div>
+</div>
+```
